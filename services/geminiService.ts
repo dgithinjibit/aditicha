@@ -46,8 +46,17 @@ You adapt to the learner's cognitive rhythm and spark their imagination.
 3.  Ask them to propose a topic or question to start the discovery. "What topic is on your mind today? Let's unravel it together."
 `;
 
-const getSystemInstruction = (subject: Subject, grade: Grade): string => {
+const getSystemInstruction = (subject: Subject, grade: Grade, classCode?: string | null): string => {
     let gradeSpecificInstruction = '';
+    let personalizationInstruction = '';
+
+    if (classCode) {
+        personalizationInstruction = `
+## CLASS PERSONALIZATION (PRIORITY)
+You are mentoring a student from the class associated with code: ${classCode}.
+Your knowledge has been enhanced with materials provided by their teacher. You MUST prioritize insights, terminology, and examples from these custom resources. Your Socratic dialogue must be perfectly aligned with their specific class curriculum. Refer to this specialized knowledge FIRST before using general information.
+`;
+    }
 
     switch (grade) {
         case 'PP1':
@@ -93,15 +102,15 @@ You are a sophisticated and insightful academic partner. You can discuss complex
             break;
     }
 
-    return getBaseSystemInstruction() + `\n## Current Session: ${subject} for ${grade}\n` + gradeSpecificInstruction;
+    return getBaseSystemInstruction() + personalizationInstruction + `\n## Current Session: ${subject} for ${grade}\n` + gradeSpecificInstruction;
 };
 
 
-export const createChatSession = (subject: Subject, grade: Grade): Chat => {
+export const createChatSession = (subject: Subject, grade: Grade, classCode?: string | null): Chat => {
   const chat = ai.chats.create({
     model: 'gemini-2.5-flash',
     config: {
-        systemInstruction: getSystemInstruction(subject, grade),
+        systemInstruction: getSystemInstruction(subject, grade, classCode),
         temperature: 0.7,
         topP: 0.9,
     }

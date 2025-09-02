@@ -1,7 +1,7 @@
 import React from 'react';
 import { MajorLevel } from '../types.ts';
 import { MAJOR_LEVEL_OPTIONS } from '../constants.ts';
-import { ChildIcon, BookOpenIcon, AcademicCapIcon, SparklesIcon } from './icons.tsx';
+import { ChildIcon, BookOpenIcon, AcademicCapIcon } from './icons.tsx';
 
 interface MajorLevelSelectorProps {
   onSelectLevel: (level: MajorLevel) => void;
@@ -19,12 +19,15 @@ const getIconForLevel = (level: MajorLevel) => {
 
 export const MajorLevelSelector: React.FC<MajorLevelSelectorProps> = ({ onSelectLevel }) => {
   return (
-    <div className="flex flex-col items-center justify-center h-full p-4 text-center">
-        <SparklesIcon className="w-24 h-24 text-yellow-300 drop-shadow-[0_5px_15px_rgba(253,224,71,0.5)] mb-4 animate-float" />
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">Karibu! I'm your Socratic Mentor. 🦉</h1>
-        <h2 className="text-xl md:text-2xl font-semibold text-white/90 mb-4">You can call me Mwalimu AI. I'm your personal thinking partner.</h2>
-        <p className="text-base text-white/80 mb-10 max-w-xl mx-auto">
-          Instead of giving answers, I'll ask questions to help you explore ideas, connect concepts, and build deep understanding. To begin our dialogue, please select your learning level.
+    <div className="flex flex-col items-center justify-center h-full p-6 text-center">
+        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">🎉 Karibu! Welcome!</h1>
+        <h2 className="text-2xl font-semibold text-white/90 mb-4">I’m Mwalimu AI — your friendly Socratic Mentor. 🦉</h2>
+        <p className="text-base text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+          Think of me as your thinking partner, here to guide you through learning by asking questions that spark curiosity and help you discover answers on your own.
+          <br/><br/>
+          Together, we’ll explore ideas, connect concepts, and build deep understanding — not just memorize facts.
+          <br/><br/>
+          To get started, just pick your learning level below. Let’s begin the journey! 💡
         </p>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 w-full max-w-4xl">
