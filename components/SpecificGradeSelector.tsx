@@ -13,8 +13,8 @@ export const SpecificGradeSelector: React.FC<SpecificGradeSelectorProps> = ({ le
   return (
     <div className="flex flex-col items-center justify-center h-full p-4">
         <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Now, which grade? 🤔</h2>
-            <p className="text-white/80 mb-8 max-w-2xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2">Now, which grade? 🤔</h2>
+            <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
               Almost there! Pick your grade so I can tune my brain just right.
             </p>
         </div>
@@ -23,10 +23,10 @@ export const SpecificGradeSelector: React.FC<SpecificGradeSelectorProps> = ({ le
             <button
                 key={option.id}
                 onClick={() => onSelectGrade(option.id)}
-                className="group flex flex-col items-center justify-center text-center p-5 bg-white/20 rounded-2xl border-2 border-white/30 hover:border-white hover:bg-white/30 transition-all duration-300 transform hover:scale-105 shadow-lg"
+                className="group flex flex-col items-center justify-center text-center p-5 bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
                 aria-label={`Select grade: ${option.label}`}
             >
-                <span className="text-2xl font-bold text-white transition-colors">{option.label}</span>
+                <span className="text-2xl font-bold text-slate-700 transition-colors group-hover:text-emerald-600">{option.label}</span>
             </button>
             ))}
         </div>

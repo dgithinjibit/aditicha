@@ -1,4 +1,5 @@
 
+
 import React, { useState, useCallback, useEffect } from 'react';
 import { Subject, ChatMessage, Grade, MajorLevel, SubLevel } from '../types.ts';
 import { createChatSession } from '../services/geminiService.ts';
@@ -147,24 +148,24 @@ export const StudentFlow: React.FC = () => {
   const showHeader = !!majorLevel;
 
   return (
-    <div className="flex flex-col w-full h-screen sm:h-[90vh] max-w-5xl mx-auto overflow-hidden bg-black/20 backdrop-blur-md sm:rounded-2xl shadow-2xl ring-1 ring-white/20">
-      <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/20">
+    <div className="flex flex-col w-full h-screen sm:h-[90vh] max-w-5xl mx-auto overflow-hidden bg-white sm:rounded-2xl shadow-xl border border-slate-200">
+      <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-slate-200">
         <div className="flex items-center gap-3">
             <div className="w-8 h-8 flex items-center justify-center">
               {canGoBack && (
-                 <button onClick={handleGoBack} className="flex items-center gap-2 text-white/80 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10" aria-label="Go Back">
+                 <button onClick={handleGoBack} className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors p-1 rounded-lg hover:bg-slate-100" aria-label="Go Back">
                     <ArrowUturnLeftIcon className="w-6 h-6" />
                  </button>
               )}
             </div>
             { showHeader && (
                  <div className="flex items-center gap-2">
-                    <SparklesIcon className="w-7 h-7 text-yellow-300"/>
-                    <h1 className="text-xl md:text-2xl font-bold text-white">Mwalimu AI</h1>
+                    <SparklesIcon className="w-7 h-7 text-amber-400"/>
+                    <h1 className="text-xl md:text-2xl font-bold text-slate-800">Mwalimu AI</h1>
                 </div>
             )}
         </div>
-        <button onClick={handleLogout} className="flex items-center gap-2 text-white/80 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/10" aria-label="Log Out">
+        <button onClick={handleLogout} className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors p-2 rounded-lg hover:bg-slate-100" aria-label="Log Out">
             <span className="hidden sm:inline">Log Out</span>
             <ArrowRightOnRectangleIcon className="w-6 h-6" />
         </button>

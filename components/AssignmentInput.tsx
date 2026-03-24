@@ -14,7 +14,7 @@ interface SubjectSelectorProps {
 }
 
 const getIconForSubject = (subject: Subject) => {
-    const className = "w-10 h-10 mb-3 text-yellow-300";
+    const className = "w-10 h-10 mb-3 text-emerald-500";
     switch(subject) {
         // Pre-Primary & Lower Primary
         case 'Language Activities':
@@ -91,11 +91,11 @@ const SubjectButton: React.FC<{option: {id: Subject, label: string}, onClick: (i
     <button
         key={option.id}
         onClick={() => onClick(option.id)}
-        className="group flex flex-col items-center justify-center text-center p-4 bg-white/20 rounded-2xl border-2 border-white/30 hover:border-white hover:bg-white/30 transition-all duration-300 transform hover:scale-105 shadow-lg"
+        className="group flex flex-col items-center justify-center text-center p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
         aria-label={`Start session in ${option.label}`}
     >
         {getIconForSubject(option.id)}
-        <span className="text-base font-semibold text-white transition-colors">{option.label}</span>
+        <span className="text-base font-semibold text-slate-800 transition-colors">{option.label}</span>
     </button>
 );
 
@@ -105,18 +105,18 @@ export const AssignmentInput: React.FC<SubjectSelectorProps> = ({ onSelectSubjec
   const isSeniorSchool = ['Grade 10', 'Grade 11', 'Grade 12'].includes(grade);
 
   return (
-    <div className="flex flex-col items-center h-full p-4 overflow-y-auto">
+    <div className="flex flex-col items-center h-full p-4 sm:p-6 overflow-y-auto">
         <div className="text-center pt-4 w-full">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">What adventure today? 🗺️✨</h2>
-            <p className="text-white/80 mb-8 max-w-2xl mx-auto">
-              Pick a subject for <span className="font-bold text-yellow-300">{grade}</span> and let's start building your skills! 🚀
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2">What adventure today? 🗺️✨</h2>
+            <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
+              Pick a subject for <span className="font-bold text-emerald-600">{grade}</span> and let's start building your skills! 🚀
             </p>
         </div>
         
         {isSeniorSchool && (
-            <div className="w-full max-w-4xl px-4 mb-8 bg-black/20 p-4 rounded-xl ring-1 ring-white/20">
-                <h3 className="text-xl font-bold text-yellow-300 mb-2 text-center">Senior School Pathways</h3>
-                <p className="text-white/80 text-sm text-center">
+            <div className="w-full max-w-4xl px-4 mb-8 bg-emerald-50 p-4 rounded-xl ring-1 ring-emerald-200">
+                <h3 className="text-xl font-bold text-emerald-700 mb-2 text-center">Senior School Pathways</h3>
+                <p className="text-emerald-900/90 text-sm text-center">
                     Welcome to Senior School! Your learning journey now focuses on one of three exciting pathways: 
                     <span className="font-semibold"> Arts & Sports Science</span>, 
                     <span className="font-semibold"> Social Sciences</span>, or 
@@ -130,7 +130,7 @@ export const AssignmentInput: React.FC<SubjectSelectorProps> = ({ onSelectSubjec
             {subjectsForGrade.core.length > 0 && (
                 <>
                     {(subjectsForGrade.optional.length > 0 || isSeniorSchool) && (
-                        <h3 className="text-2xl font-bold text-white mb-4 text-center">
+                        <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">
                             {isSeniorSchool ? 'Core Subjects' : 'Core Subjects'}
                         </h3>
                     )}
@@ -144,9 +144,9 @@ export const AssignmentInput: React.FC<SubjectSelectorProps> = ({ onSelectSubjec
 
             {subjectsForGrade.optional.length > 0 && (
                 <>
-                    <div className="w-full my-8 border-t border-white/20"></div>
-                    <h3 className="text-2xl font-bold text-white mb-4 text-center">Optional Subjects</h3>
-                     <p className="text-white/80 mb-6 -mt-2 text-center text-sm max-w-md mx-auto">
+                    <div className="w-full my-8 border-t border-slate-200"></div>
+                    <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">Optional Subjects</h3>
+                     <p className="text-slate-600 mb-6 -mt-2 text-center text-sm max-w-md mx-auto">
                         Your teacher will guide you on these, but feel free to explore!
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5">

@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import { supabase } from './services/supabase.ts';
 import { Auth } from './components/Auth.tsx';
@@ -26,8 +27,8 @@ const App: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center w-full h-screen bg-gradient-to-br from-pink-400 via-fuchsia-500 to-purple-500">
-        <LoadingSpinner className="w-12 h-12 text-white" />
+      <div className="flex flex-col items-center justify-center w-full h-screen bg-slate-100">
+        <LoadingSpinner className="w-12 h-12 text-emerald-500" />
       </div>
     );
   }

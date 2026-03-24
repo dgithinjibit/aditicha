@@ -5,8 +5,8 @@ const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 
 if (!supabaseUrl || !supabaseAnonKey) {
   // In a real app, you'd show this to the user in a more friendly way.
-   document.body.innerHTML = `<div style="font-family: sans-serif; padding: 2rem; text-align: center; color: white; background-color: #ef4444;">
-    <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Configuration Error</h1>
+   document.body.innerHTML = `<div style="font-family: sans-serif; padding: 2rem; text-align: center; color: #b91c1c; background-color: #fee2e2; border: 1px solid #fecaca; border-radius: 0.5rem; margin: 1rem;">
+    <h1 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: bold; color: #991b1b;">Configuration Error</h1>
     <p>Supabase credentials are missing. Please check the setup.</p>
     </div>`;
   throw new Error('Supabase URL or Anon Key is missing.');
